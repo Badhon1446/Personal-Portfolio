@@ -1,166 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Badhon Khan</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasrif Hasan Khan</title>
+<meta name="claude:search" content="A dark developer portfolio for Tasrif Hasan Khan with a live fire animation that reacts to the mouse or touch. It lists Django and REST API projects, the tools he uses, and contact links. Similar to a personal landing page or GitHub profile site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a09;--ink:#f5ede6;--dim:#b3a69b;--line:#2c231f;--ember:#ff6a00;--gold:#ffc24a;--panel:#16100d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','Segoe UI',sans-serif;margin:0;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{position:relative;min-height:100svh;min-height:100vh;display:flex;align-items:flex-start;overflow:hidden;background:radial-gradient(120% 60% at 50% 110%,#2a0d03,var(--bg) 70%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero .in{position:relative;z-index:1;pointer-events:none;padding:14vh 6vw 0;max-width:900px}
+.hero .in a{pointer-events:auto}
+.hero h1{font-weight:800;font-size:clamp(46px,9vw,104px);letter-spacing:-.02em;text-shadow:0 0 40px rgba(255,106,0,.45)}
+.hero p{max-width:34em;color:var(--dim);margin:20px 0 28px;font-size:clamp(17px,2vw,20px)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--ember);text-decoration:none;font-weight:500;transition:background .25s,color .25s,transform .25s}
+.btn.main{background:var(--ember);color:#1a0a02}
+.btn:hover{transform:translateY(-2px);background:var(--gold);color:#1a0a02;border-color:var(--gold)}
+main{max-width:900px;margin:0 auto;padding:0 6vw}
+section{padding:88px 0 0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+.proj{border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;cursor:pointer}
+.proj h3{font-size:24px;font-weight:600;transition:color .25s}
+.proj button:hover h3{color:var(--ember)}
+.proj .pl{font-size:26px;color:var(--ember);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.proj.open .pl{transform:rotate(45deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.proj.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.body p{margin:0 4px 14px;color:var(--dim);max-width:36em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 24px}
+.tag{font-size:14px;padding:3px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.chip{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .25s,box-shadow .25s}
+.chip:hover{border-color:var(--ember);box-shadow:0 0 24px rgba(255,106,0,.25)}
+.chip small{display:block;color:var(--dim);font-size:13px}
+.contact p{color:var(--dim);max-width:30em;margin:0 0 20px}
+footer{max-width:900px;margin:0 auto;padding:72px 6vw 48px;color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.body,.proj .pl,.btn,.chip{transition:none}}
+</style>
 </head>
 <body>
-    <header class="header">
-  <div class="container">
-    <h1 class="logo">Badhon Khan</h1>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState,useEffect,useRef}=React, h=React.createElement;
 
-    <nav class="nav">
-      <ul class="nav-list">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+function Fire(){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const cv=ref.current, cx=cv.getContext('2d');
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W,H,dpr,ps=[],raf,t=0,ptr={x:0,y:0,on:false};
+    const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+    fit();
+    const move=e=>{const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;ptr={x:p.clientX-r.left,y:p.clientY-r.top,on:true}};
+    const leave=()=>ptr.on=false;
+    const host=cv.parentNode;
+    host.addEventListener('pointermove',move);host.addEventListener('pointerleave',leave);host.addEventListener('touchmove',move,{passive:true});host.addEventListener('touchend',leave);
+    addEventListener('resize',fit);
+    const spawn=(x,y,k)=>ps.push({x,y,vx:(Math.random()-.5)*.8,vy:-(1.2+Math.random()*2.6)*k,l:1,d:.006+Math.random()*.012,s:10+Math.random()*24*k});
+    const frame=()=>{
+      t+=.016;
+      const n=Math.min(H/6,Math.floor(W/9));
+      for(let i=0;i<n*.5;i++){
+        const g=(Math.random()+Math.random()+Math.random())/3;
+        spawn(W*(.5+(g-.5)*1.15),H+10,.7+Math.sin(g*3.14)*.9);
+      }
+      if(ptr.on)for(let i=0;i<8;i++)spawn(ptr.x+(Math.random()-.5)*30,ptr.y+(Math.random()-.5)*20,.8);
+      cx.globalCompositeOperation='source-over';
+      cx.clearRect(0,0,W,H);
+      cx.globalCompositeOperation='lighter';
+      for(let i=ps.length-1;i>=0;i--){
+        const p=ps[i];
+        p.vx+=Math.sin(t*1.6+p.y*.012)*.05;
+        if(ptr.on){const dx=ptr.x-p.x,dy=ptr.y-p.y,q=dx*dx+dy*dy;if(q<26000)p.vx+=dx*.00035}
+        p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.l-=p.d;
+        if(p.l<=0){ps.splice(i,1);continue}
+        const r=p.s*(.35+p.l*.65);
+        cx.fillStyle='hsla('+(6+p.l*48)+',100%,'+(38+p.l*22)+'%,'+(p.l*p.l*.14)+')';
+        cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);cx.fill();
+      }
+      if(ps.length>1400)ps.splice(0,ps.length-1400);
+      if(!still)raf=requestAnimationFrame(frame);
+    };
+    if(still){for(let i=0;i<90;i++)frame();}else frame();
+    return()=>{cancelAnimationFrame(raf);removeEventListener('resize',fit);host.removeEventListener('pointermove',move);host.removeEventListener('pointerleave',leave);host.removeEventListener('touchmove',move);host.removeEventListener('touchend',leave)};
+  },[]);
+  return h('canvas',{ref,'aria-hidden':true});
+}
 
-<section class="profile" id="home">
-  <div class="profile-container">
+const projects=[
+  {n:'UniMart',d:'A marketplace for university students to buy and sell. It runs on Django with REST APIs and includes an AI voice assistant, and I am deploying it on AWS with Docker.',t:['Django','REST API','AI voice assistant','AWS'],u:'https://github.com/Badhon1446/Uinversity-Marketplace'},
+  {n:'Coaching Center',d:'A Django web app for running a coaching center. It is the project I would most like collaborators on.',t:['Django','MySQL','Full stack'],u:'https://github.com/Badhon1446/Coaching-Center'}
+];
+function Project({p,open,toggle}){
+  return h('div',{className:'proj'+(open?' open':'')},
+    h('button',{onClick:toggle,'aria-expanded':open},h('h3',null,p.n),h('span',{className:'pl','aria-hidden':true},'+')),
+    h('div',{className:'body'},h('div',null,
+      h('p',null,p.d),
+      h('div',{className:'tags'},p.t.map(x=>h('span',{className:'tag',key:x},x))),
+      h('p',null,h('a',{href:p.u,target:'_blank',rel:'noreferrer'},'View on GitHub')))));
+}
+const stack=[['Python','Django, DRF'],['JavaScript','React'],['Databases','MySQL, PostgreSQL, MariaDB'],['Cloud','AWS'],['Containers','Docker, Kubernetes'],['Systems','Linux, Bash, Git'],['Front end','HTML, CSS, Tailwind, Bootstrap'],['Languages','C, C++']];
 
-    <img src="Ibrahimabad.jpeg" alt="Badhon Khan profile photo" class="profile-img">
-
-    <div class="profile-text">
-      <h2>Hello, I'm Badhon Khan</h2>
-      <p>
-        I am a Python Full Stack Developer and a Computer Science student.
-        I enjoy building responsive web applications and aim to work in
-        the field of Artificial Intelligence.
-      </p>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga nihil expedita perspiciatis reiciendis non! Debitis explicabo quis culpa dicta odit hic, provident aperiam et velit quasi ab veritatis, in praesentium.Lorem, Repudiandae nulla eligendi ratione ipsum expedita debitis cumque, odio consequatur adipisci quidem dolorum, eum, illum iusto? Debitis sit maxime corrupti reiciendis aliquid officia.</p>
-
-    </div>
-
-  </div>
-</section>
-
-<section class="about" id="about">
-  <h2 class="about-title">About Me</h2>
-
-  <div class="about-content">
-    <p>
-      I am a Computer Science student and a Python Full Stack Developer.
-      I enjoy creating responsive and user-friendly web applications.
-      My goal is to work in the field of Artificial Intelligence and
-      continuously improve my problem-solving and development skills.
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium expedita
-      impedit cupiditate odio magnam alias fuga placeat? Molestias rem cumque ratione dolorum doloribus totam repellendus nulla maiores? Voluptatem dolores ex quod vel optio iure adipisci qui dignissimos, facilis commodi quaerat?
-    </p>
-  </div>
-</section>
-
-<section class="projects" id="projects">
-  <h2 class="projects-title">My Projects</h2>
-
-  <div class="projects-container">
-
-    <div class="project-card">
-      <h3><i class="fas fa-utensils"></i> Restaurant Website</h3>
-      <p>
-        A responsive restaurant website with menu display, online booking,
-        and user-friendly UI using HTML, CSS, and JavaScript.
-      </p>
-    </div>
-
-    <div class="project-card">
-      <h3><i class="fas fa-university"></i> University Management System</h3>
-      <p>
-        A system to manage students, courses, results, and faculty records
-        built using Python and database integration.
-      </p>
-    </div>
-
-    <div class="project-card">
-      <h3><i class="fas fa-dollar-sign"></i> Currency Converting App</h3>
-      <p>
-        A web application that converts currency values using JSON-based data
-        and JavaScript for real-time conversion.
-      </p>
-    </div>
-
-    <div class="project-card">
-      <h3><i class="fas fa-qrcode"></i> QR Code Generator App</h3>
-      <p>
-        A simple QR code generator that creates QR codes from text or URLs
-        using JavaScript and API integration.
-      </p>
-    </div>
-    <div class="project-card">
-      <h3><i class="fas fa-gamepad"></i> Snake Game</h3>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-        Impedit sapiente qui quidem at molestiae amet dolorem optio nam nesciunt earum!
-      </p>
-    </div>
-    <div class="project-card">
-      <h3><i class="fas fa-list-check"></i> Build To-Do app</h3>
-      <p>
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
-        Vero adipisci quam voluptatibus cupiditate ipsa autem doloremque, nemo velit!
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section class="skills" id="skills">
-  <h2 class="skills-title">My Skills</h2>
-
-  <div class="skills-container">
-
-    <div class="skill-card">
-      <h3><i class="fas fa-lightbulb"> </i> Problem Solving</h3>
-      <p>550+ problems solved using different algorithms and data structures.</p>
-    </div>
-
-    <div class="skill-card">
-      <h3><i class="fas fa-code"> </i> Programming Languages</h3>
-      <p>C, C++, Python, JavaScript</p>
-    </div>
-
-    <div class="skill-card">
-      <h3><i class="fas fa-laptop-code"></i> Web Technologies</h3>
-      <p>HTML, CSS, Bootstrap-5, ReactJS</p>
-    </div>
-
-    <div class="skill-card">
-      <h3><i class="fas fa-database"></i> Backend & Database</h3>
-      <p>Python, Django, MySQL</p>
-    </div>
-
-    <div class="skill-card">
-      <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
-      <p>Ubuntu Operating System, Docker</p>
-    </div>
-
-  </div>
-</section>
-<footer class="footer" id="contact">
-  <div class="footer-container">
-    <p>Connect with me:</p>
-    <div class="social-links">
-      <a href="https://github.com/Badhon1446" target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/badhon-khan-383ba52a2/" target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-linkedin"></i> LinkedIn
-      </a>
-    </div>
-    <p>&copy; 2025 Badhon Khan. All rights reserved.</p>
-  </div>
-</footer>
-
-
-
-
+function App(){
+  const [open,setOpen]=useState(0);
+  return h(React.Fragment,null,
+    h('header',{className:'hero'},h(Fire),
+      h('div',{className:'in'},
+        h('h1',null,'Tasrif Hasan Khan'),
+        h('p',null,'I build web apps with Django and REST APIs, and I am learning to deploy them reliably with AWS, Docker and Kubernetes.'),
+        h('div',{className:'btns'},
+          h('a',{className:'btn main',href:'#work'},'See my projects'),
+          h('a',{className:'btn',href:'https://github.com/Badhon1446',target:'_blank',rel:'noreferrer'},'GitHub')))),
+    h('main',null,
+      h('section',{id:'work'},h('h2',null,'Projects'),projects.map((p,i)=>h(Project,{key:p.n,p,open:open===i,toggle:()=>setOpen(open===i?-1:i)}))),
+      h('section',null,h('h2',null,'What I work with'),h('div',{className:'stack'},stack.map(s=>h('div',{className:'chip',key:s[0]},s[0],h('small',null,s[1]))))),
+      h('section',{className:'contact'},h('h2',null,'Work with me'),
+        h('p',null,'I am open to Django, REST API, full stack and open source collaboration.'),
+        h('div',{className:'btns'},
+          h('a',{className:'btn main',href:'mailto:bkhan256048@gmail.com'},'Email me'),
+          h('a',{className:'btn',href:'https://linkedin.com/in/badhon-khan',target:'_blank',rel:'noreferrer'},'LinkedIn')))),
+    h('footer',null,'Tasrif Hasan Khan'));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
 </body>
 </html>
