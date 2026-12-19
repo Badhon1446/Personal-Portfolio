@@ -20,7 +20,28 @@ a{color:inherit}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .hero .in{position:relative;z-index:1;pointer-events:none;padding:14vh 6vw 0;max-width:900px}
 .hero .in a{pointer-events:auto}
-.hero h1{font-weight:800;font-size:clamp(46px,9vw,104px);letter-spacing:-.02em;text-shadow:0 0 40px rgba(255,106,0,.45)}
+.hero h1{font-weight:800;font-size:clamp(46px,9vw,104px);letter-spacing:-.02em;filter:drop-shadow(0 0 22px rgba(255,106,0,.5));animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 10px rgba(255,106,0,.3))}to{filter:drop-shadow(0 0 30px rgba(255,140,0,.8))}}
+.w{display:inline-block;white-space:nowrap;margin-right:.25em}
+.ch{display:inline-block;color:transparent;background:linear-gradient(100deg,#fff6e8 0%,#ffc24a 30%,#ff5a00 50%,#ffc24a 70%,#fff6e8 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:slidein .7s cubic-bezier(.2,.9,.3,1) both,sweep 4.5s linear infinite;animation-delay:calc(var(--i)*130ms),calc(var(--i)*-150ms)}
+@keyframes slidein{from{opacity:0;transform:translateX(-.9em)}to{opacity:1;transform:none}}
+@keyframes sweep{to{background-position:200% 0}}
+.role{height:1.6em;position:relative;margin:14px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(18px,2.4vw,24px);color:var(--gold)}
+.role span{position:absolute;left:0;top:0;opacity:0;animation:swap 9s infinite}
+.role span:nth-child(2){animation-delay:3s}.role span:nth-child(3){animation-delay:6s}
+@keyframes swap{0%{opacity:0;transform:translateY(10px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-10px)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.aws>p{color:var(--dim);max-width:36em;margin:0 0 28px}
+.flow{display:flex;align-items:center;overflow-x:auto;padding-bottom:8px;margin-bottom:28px}
+.node{white-space:nowrap;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:500;font-size:15px}
+.node.hot{border-color:var(--ember);box-shadow:0 0 22px rgba(255,106,0,.3)}
+.link{flex:none;position:relative;width:44px;height:2px;background:var(--line);overflow:hidden}
+.link::after{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,var(--ember),transparent);animation:pulse 1.8s linear infinite;animation-delay:var(--d,0s)}
+@keyframes pulse{to{left:100%}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.card h3{font-size:19px;margin-bottom:6px}.card p{margin:0;color:var(--dim);font-size:15px}
 .hero p{max-width:34em;color:var(--dim);margin:20px 0 28px;font-size:clamp(17px,2vw,20px)}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--ember);text-decoration:none;font-weight:500;transition:background .25s,color .25s,transform .25s}
@@ -48,7 +69,7 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
 .chip small{display:block;color:var(--dim);font-size:13px}
 .contact p{color:var(--dim);max-width:30em;margin:0 0 20px}
 footer{max-width:900px;margin:0 auto;padding:72px 6vw 48px;color:var(--dim);font-size:14px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.body,.proj .pl,.btn,.chip{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.body,.proj .pl,.btn,.chip{transition:none}.rv{opacity:1;transform:none;transition:none}.ch,.hero h1,.role span,.link::after{animation:none}.ch{opacity:1}.role span:first-child{opacity:1}}
 </style>
 </head>
 <body>
@@ -102,8 +123,11 @@ function Fire(){
   return h('canvas',{ref,'aria-hidden':true});
 }
 
+function Name(s){let i=0;return s.split(' ').map((w,k)=>h('span',{className:'w',key:k,'aria-hidden':true},[...w].map(c=>h('span',{className:'ch',key:c+i,style:{'--i':i++}},c))))}
+const flow=['Code','Docker image','CI/CD','AWS','Live app'];
+const aws=[['Compute','Launching and configuring Linux servers on EC2, then running the app in Docker containers.'],['Storage and data','Keeping media files in S3 and moving the database to a managed service such as RDS.'],['Security','IAM users and roles with only the permissions they need, and security groups that open only the ports the app uses.'],['Automation','CI/CD pipelines that test and deploy on every push, with Kubernetes as the next step for scaling.']];
 const projects=[
-  {n:'UniMart',d:'A marketplace for university students to buy and sell. It runs on Django with REST APIs and includes an AI voice assistant, and I am deploying it on AWS with Docker.',t:['Django','REST API','AI voice assistant','AWS'],u:'https://github.com/Badhon1446/Uinversity-Marketplace'},
+  {n:'UniMart',d:'A marketplace for university students to buy and sell. It runs on Django with REST APIs and includes an AI voice assistant, and the live demo runs on Render. It is also my practice project for Docker and AWS deployment.',l:'https://uinversity-marketplace.onrender.com/',t:['Django','REST API','AI voice assistant','AWS'],u:'https://github.com/Badhon1446/Uinversity-Marketplace'},
   {n:'Coaching Center',d:'A Django web app for running a coaching center. It is the project I would most like collaborators on.',t:['Django','MySQL','Full stack'],u:'https://github.com/Badhon1446/Coaching-Center'}
 ];
 function Project({p,open,toggle}){
@@ -112,28 +136,35 @@ function Project({p,open,toggle}){
     h('div',{className:'body'},h('div',null,
       h('p',null,p.d),
       h('div',{className:'tags'},p.t.map(x=>h('span',{className:'tag',key:x},x))),
-      h('p',null,h('a',{href:p.u,target:'_blank',rel:'noreferrer'},'View on GitHub')))));
+      h('p',{className:'btns'},p.l&&h('a',{className:'btn main',href:p.l,target:'_blank',rel:'noreferrer'},'Live demo'),h('a',{className:'btn',href:p.u,target:'_blank',rel:'noreferrer'},'View code')))));
 }
 const stack=[['Python','Django, DRF'],['JavaScript','React'],['Databases','MySQL, PostgreSQL, MariaDB'],['Cloud','AWS'],['Containers','Docker, Kubernetes'],['Systems','Linux, Bash, Git'],['Front end','HTML, CSS, Tailwind, Bootstrap'],['Languages','C, C++']];
 
 function App(){
   const [open,setOpen]=useState(0);
+  useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(n=>io.observe(n));return()=>io.disconnect()},[]);
   return h(React.Fragment,null,
     h('header',{className:'hero'},h(Fire),
       h('div',{className:'in'},
-        h('h1',null,'Tasrif Hasan Khan'),
+        h('h1',{'aria-label':'Tasrif Hasan Khan'},Name('Tasrif Hasan Khan')),
+        h('div',{className:'role','aria-hidden':true},['Django developer','REST API builder','Cloud and DevOps learner'].map(r=>h('span',{key:r},r))),
         h('p',null,'I build web apps with Django and REST APIs, and I am learning to deploy them reliably with AWS, Docker and Kubernetes.'),
         h('div',{className:'btns'},
-          h('a',{className:'btn main',href:'#work'},'See my projects'),
+          h('a',{className:'btn main',href:'https://uinversity-marketplace.onrender.com/',target:'_blank',rel:'noreferrer'},'Live demo'),
+          h('a',{className:'btn',href:'#work'},'See my projects'),
           h('a',{className:'btn',href:'https://github.com/Badhon1446',target:'_blank',rel:'noreferrer'},'GitHub')))),
     h('main',null,
-      h('section',{id:'work'},h('h2',null,'Projects'),projects.map((p,i)=>h(Project,{key:p.n,p,open:open===i,toggle:()=>setOpen(open===i?-1:i)}))),
-      h('section',null,h('h2',null,'What I work with'),h('div',{className:'stack'},stack.map(s=>h('div',{className:'chip',key:s[0]},s[0],h('small',null,s[1]))))),
-      h('section',{className:'contact'},h('h2',null,'Work with me'),
+      h('section',{id:'work',className:'rv'},h('h2',null,'Projects'),projects.map((p,i)=>h(Project,{key:p.n,p,open:open===i,toggle:()=>setOpen(open===i?-1:i)}))),
+      h('section',{className:'rv'},h('h2',null,'What I work with'),h('div',{className:'stack'},stack.map(s=>h('div',{className:'chip',key:s[0]},s[0],h('small',null,s[1]))))),
+      h('section',{className:'aws rv'},h('h2',null,'Cloud and AWS'),
+        h('p',null,'I am moving from writing apps to running them. I am learning to ship a Django app to AWS in a repeatable way, and keep it secure and easy to update.'),
+        h('div',{className:'flow','aria-label':'Deployment path'},flow.flatMap((x,i)=>[i?h('span',{className:'link',key:'l'+i,style:{'--d':(i*.3)+'s'}}):null,h('span',{className:'node'+(i===3?' hot':''),key:x},x)])),
+        h('div',{className:'cards'},aws.map(a=>h('div',{className:'card',key:a[0]},h('h3',null,a[0]),h('p',null,a[1]))))),
+      h('section',{className:'contact rv'},h('h2',null,'Work with me'),
         h('p',null,'I am open to Django, REST API, full stack and open source collaboration.'),
         h('div',{className:'btns'},
           h('a',{className:'btn main',href:'mailto:bkhan256048@gmail.com'},'Email me'),
-          h('a',{className:'btn',href:'https://www.linkedin.com/in/badhon-khan-383ba52a2/',target:'_blank',rel:'noreferrer'},'LinkedIn')))),
+          h('a',{className:'btn',href:'https://linkedin.com/in/badhon-khan',target:'_blank',rel:'noreferrer'},'LinkedIn')))),
     h('footer',null,'Tasrif Hasan Khan'));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(h(App));
